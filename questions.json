@@ -1,0 +1,672 @@
+{
+ "title": "Help pick DoDoku's new look",
+ "note": "We redrew the main game's screens. The puzzles, art, prices and leaderboard stay the same; only the layout changes. Nothing here is in the real game yet.",
+ "play": "https://claude.ai/artifact/PPtTrKGET32GtM7y4cgzeG",
+ "pages": [
+  {
+   "name": "Screens",
+   "hint": "Pick the look you like best. \"Built\" means you can try it in the test build; \"Picture only\" is a drawing",
+   "cats": [
+    "Home",
+    "Shop",
+    "Pet page",
+    "Settings",
+    "Versus",
+    "During a match",
+    "First start"
+   ]
+  },
+  {
+   "name": "Quick picks",
+   "hint": "Short questions with no pictures",
+   "cats": [
+    "Names",
+    "Unlocking",
+    "Game flow"
+   ]
+  }
+ ],
+ "catInfo": {
+  "Home": "The first screen you see when you open the game.",
+  "Shop": "Where you buy new pets and outfits with coins.",
+  "Pet page": "Where you change your pet and dress it up.",
+  "Versus": "Playing against someone else: the computer, a real player online, or a friend.",
+  "During a match": "The card at the end of a match. Each game keeps its own look during play.",
+  "First start": "What a brand-new player sees the very first time.",
+  "Names": "What a button or page should be called.",
+  "Unlocking": "When new things open up for a new player.",
+  "Game flow": "Quanh makes the final call on these. Your vote still helps.",
+  "Settings": "Where you turn sound, music, dark mode and other options on and off."
+ },
+ "questions": [
+  {
+   "id": "home-look",
+   "cat": "Home",
+   "tall": true,
+   "title": "Which Home screen do you like best?",
+   "changes": "Four ideas. C and D are already in the test build you can play.",
+   "options": [
+    {
+     "letter": "A",
+     "name": "Simple card",
+     "desc": "Your pet on top, one green card to play the next board, Versus under it.",
+     "pics": [
+      "img/q1-home-A.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "B",
+     "name": "Dodo's room",
+     "desc": "Your pet stands in a little room. Shop, Ranks and Mail hang on the walls.",
+     "pics": [
+      "img/q1-home-B.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "C",
+     "name": "Board path",
+     "desc": "Your boards are stops on a winding path. Tap the gold button to play the next stop.",
+     "pics": [
+      "img/q1-home-C.webp"
+     ],
+     "built": true
+    },
+    {
+     "letter": "D",
+     "name": "Just your pet",
+     "desc": "Only your pet, the board you're on and one gold Play button. The calmest one.",
+     "pics": [
+      "img/q1-home-D.webp"
+     ],
+     "built": true
+    },
+    {
+     "letter": "E",
+     "name": "Original (today's game)",
+     "desc": "Keep Home as it is in the game today: two big cards, Board and Online.",
+     "pics": [
+      "img/orig-home.webp"
+     ],
+     "built": true,
+     "orig": true
+    }
+   ]
+  },
+  {
+   "id": "shop-layout",
+   "cat": "Shop",
+   "tall": true,
+   "title": "Which Shop do you like best?",
+   "changes": "Only the layout. The pets, outfits and prices stay the same.",
+   "options": [
+    {
+     "letter": "A",
+     "name": "Today's pick + list",
+     "desc": "One special pet on top, then the pets you can afford right now.",
+     "pics": [
+      "img/q2-shop-A.webp"
+     ],
+     "built": true
+    },
+    {
+     "letter": "B",
+     "name": "Shop street",
+     "desc": "Little shops side by side. Swipe from the pet shop to the outfit shop and so on.",
+     "pics": [
+      "img/q2-shop-B.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "C",
+     "name": "Pet grid",
+     "desc": "One special pet on top, then big pet cards with prices, page by page.",
+     "pics": [
+      "img/q2-shop-C.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "D",
+     "name": "Market street",
+     "desc": "One deal on top and five little stalls. Open a stall, pick a pet, then one gold button buys it.",
+     "pics": [
+      "img/w3-shop-D1.webp",
+      "img/w3-shop-D2.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "E",
+     "name": "Try it on",
+     "desc": "Your pet stands on a stage and wears whatever you tap, before you buy. One gold Buy button.",
+     "pics": [
+      "img/w3-shop-E1.webp",
+      "img/w3-shop-E2.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "F",
+     "name": "Original (today's game)",
+     "desc": "Keep the Shop as it is today: tabs on top, pet families in a grid.",
+     "pics": [
+      "img/orig-shop.webp"
+     ],
+     "built": true,
+     "orig": true
+    }
+   ]
+  },
+  {
+   "id": "pet-page",
+   "cat": "Pet page",
+   "tall": true,
+   "title": "Which pet page do you like best?",
+   "changes": "Where you switch pets and put on hats, glasses and more.",
+   "options": [
+    {
+     "letter": "A",
+     "name": "Big pet + outfits",
+     "desc": "Your pet large, outfit slots under it, and saved looks you can switch to.",
+     "pics": [
+      "img/q3-pet-A.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "B",
+     "name": "Wardrobe",
+     "desc": "Your pet in a mirror with outfits hanging around it, and your pets below.",
+     "pics": [
+      "img/q3-pet-B.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "C",
+     "name": "Pet collection",
+     "desc": "Your pet on top, then every pet in a grid, with grey ones still to collect.",
+     "pics": [
+      "img/q3-pet-C.webp"
+     ],
+     "built": true
+    },
+    {
+     "letter": "D",
+     "name": "Pet album",
+     "desc": "A sticker album of every pet. Grey shapes show the ones you don't have yet and their price.",
+     "pics": [
+      "img/w3-pet-D.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "E",
+     "name": "Pet card",
+     "desc": "One big card that rivals and friends see (pet, name, level), with four tiles to change pet, outfit, frame or theme.",
+     "pics": [
+      "img/w3-pet-E.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "F",
+     "name": "Original (today's game)",
+     "desc": "Keep the pet page as it is today (it was called Locker): pet with frames, then tabs.",
+     "pics": [
+      "img/orig-pet.webp"
+     ],
+     "built": true,
+     "orig": true
+    }
+   ]
+  },
+  {
+   "id": "settings",
+   "cat": "Settings",
+   "tall": true,
+   "title": "Which Settings do you like best?",
+   "changes": "Same switches in all three (sound, music, dark mode and so on). Only where they sit changes.",
+   "options": [
+    {
+     "letter": "A",
+     "name": "Five tabs",
+     "desc": "A full page with five tabs. The first tab holds the six most-used switches.",
+     "pics": [
+      "img/w3-set-A.webp"
+     ],
+     "built": true
+    },
+    {
+     "letter": "B",
+     "name": "Quick panel",
+     "desc": "The gear opens a small panel over Home with four round switches. \"All settings\" opens the full page.",
+     "pics": [
+      "img/w3-set-B.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "C",
+     "name": "By what you want",
+     "desc": "Six big buttons named in plain words, like \"It is too loud\" or \"It is hard to see\".",
+     "pics": [
+      "img/w3-set-C.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "D",
+     "name": "Original (today's game)",
+     "desc": "Keep Settings as they are today: Look, Sound, Play and More tabs with full rows.",
+     "pics": [
+      "img/orig-settings.webp"
+     ],
+     "built": true,
+     "orig": true
+    }
+   ]
+  },
+  {
+   "id": "versus-setup",
+   "cat": "Versus",
+   "tall": true,
+   "title": "How should you start a match against someone?",
+   "changes": "The screens between tapping Versus and the race starting.",
+   "options": [
+    {
+     "letter": "A",
+     "name": "Step by step",
+     "desc": "Three short screens: who to play, which game, which computer rival. Tap Next each time.",
+     "pics": [
+      "img/q4-versus-A.webp"
+     ],
+     "built": true
+    },
+    {
+     "letter": "B",
+     "name": "All on one page",
+     "desc": "Everything on one page with rows of choices, already filled in. Just tap Play.",
+     "pics": [
+      "img/q4-versus-B.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "C",
+     "name": "Rival road",
+     "desc": "Computer rivals wait along a road, from easy to hard. Real players and friends are buttons on top. Nothing is locked.",
+     "pics": [
+      "img/q4-versus-C.webp"
+     ],
+     "built": true
+    },
+    {
+     "letter": "D",
+     "name": "Original (today's game)",
+     "desc": "Today's Online page: pick a game from six tiles, then Computer matches or Online matches, or Join a game.",
+     "pics": [
+      "img/versus-orig.webp"
+     ],
+     "orig": true
+    }
+   ]
+  },
+  {
+   "id": "finding-player",
+   "cat": "Versus",
+   "title": "Which 'finding a player' screen do you like?",
+   "changes": "What you see while the game looks for a real player, then when one is found.",
+   "tall": true,
+   "options": [
+    {
+     "letter": "A",
+     "name": "Original (today's game)",
+     "desc": "Today's waiting room: Finding players with a list of seats, then Everyone's here with a 20-second ring.",
+     "pics": [
+      "img/find-orig.webp"
+     ],
+     "orig": true
+    },
+    {
+     "letter": "B",
+     "name": "Meet on the path",
+     "desc": "Your pet waits on the path, the rival walks over, then 3-2-1. 'No wait? Race the computer now' while you wait.",
+     "pics": [
+      "img/find-A.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "C",
+     "name": "The big VS card",
+     "desc": "A big You vs ? card that fills in with your rival, then a short Starting bar.",
+     "pics": [
+      "img/find-B.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "D",
+     "name": "Who is hiding?",
+     "desc": "A grid of tiles with ? while it looks; your rival pops out of one when found, then 3-2-1.",
+     "pics": [
+      "img/find-C.webp"
+     ],
+     "built": false
+    }
+   ]
+  },
+  {
+   "id": "pet-display",
+   "cat": "During a match",
+   "title": "Which pet display above the board do you like?",
+   "changes": "The strip above the board that shows both players' pets during a match (Pet Hunt shown).",
+   "tall": true,
+   "options": [
+    {
+     "letter": "A",
+     "name": "Original (today's game)",
+     "desc": "Today's Pet Hunt: the meadow with bushes, colour squares and your map below.",
+     "pics": [
+      "img/pd-orig.webp"
+     ],
+     "orig": true
+    },
+    {
+     "letter": "B",
+     "name": "Meadow, new game",
+     "desc": "The same meadow on the new Pet Hunt, with a bigger board.",
+     "pics": [
+      "img/pd-A.webp"
+     ],
+     "built": true
+    },
+    {
+     "letter": "C",
+     "name": "Slim hedge",
+     "desc": "A thin hedge strip: pets pop up as they're found, the board gets more room.",
+     "pics": [
+      "img/pd-B.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "D",
+     "name": "Pop out on the map",
+     "desc": "No strip at all: found pets pop out right on the board.",
+     "pics": [
+      "img/pd-C.webp"
+     ],
+     "built": false
+    }
+   ]
+  },
+  {
+   "id": "win-card",
+   "cat": "During a match",
+   "title": "Which win and lost card do you like?",
+   "changes": "The card when a match ends, win or lose. Each game keeps its own look during play.",
+   "options": [
+    {
+     "letter": "A",
+     "name": "Original (today's game)",
+     "desc": "Today's Race win card: score, clean boards, XP, then Challenge someone else, Rematch or Continue.",
+     "pics": [
+      "img/win2-orig.webp",
+      "img/orig-win-1.webp",
+      "img/orig-win-2.webp"
+     ],
+     "built": true,
+     "orig": true
+    },
+    {
+     "letter": "B",
+     "name": "One card, the road",
+     "desc": "One card for every game: your pet on the road, three numbers, one gold button for the next rival. Win and lost shown.",
+     "pics": [
+      "img/win2-road.webp",
+      "img/new-win-1.webp",
+      "img/new-win-2.webp"
+     ],
+     "built": true
+    },
+    {
+     "letter": "C",
+     "name": "The podium",
+     "desc": "Who came 1st and 2nd on a podium, with each game's own facts (time, hits, wrong spots), then the next rival.",
+     "pics": [
+      "img/win2-podium.webp"
+     ],
+     "built": false
+    }
+   ],
+   "tall": true
+  },
+  {
+   "id": "first-start-way",
+   "cat": "First start",
+   "tall": true,
+   "title": "How should a brand-new player learn the game?",
+   "changes": "The puzzle rules don't change. This is how a new player is taught, and how they find Shop, My Pet and Versus.",
+   "options": [
+    {
+     "letter": "A",
+     "name": "Pet and one Play",
+     "desc": "A new player sees only their pet and one Play button. More buttons appear as they win.",
+     "pics": [
+      "img/q7-first.webp"
+     ],
+     "built": true
+    },
+    {
+     "letter": "B",
+     "name": "Dodo points the way",
+     "desc": "After the first board, Dodo shines a spotlight on Play, the Shop and Versus, one at a time.",
+     "pics": [
+      "img/w3-first-B1.webp",
+      "img/w3-first-B2.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "C",
+     "name": "A new door per win",
+     "desc": "A tiny first board with three taps to learn. Then each win opens one new button and names it.",
+     "pics": [
+      "img/w3-first-C1.webp",
+      "img/w3-first-C2.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "D",
+     "name": "Original (today's game)",
+     "desc": "Keep today's lesson: five short steps on the first board, with a Skip button.",
+     "pics": [
+      "img/orig-first.webp"
+     ],
+     "built": true,
+     "orig": true
+    }
+   ]
+  },
+  {
+   "id": "name-versus",
+   "cat": "Names",
+   "title": "What should we call the button for playing against others?",
+   "changes": "It covers the computer, real players and friends, so \"Online\" doesn't fit (the computer isn't online).",
+   "options": [
+    {
+     "letter": "A",
+     "name": "Versus",
+     "desc": "The name in the test build.",
+     "pics": []
+    },
+    {
+     "letter": "B",
+     "name": "Play Together",
+     "desc": "",
+     "pics": []
+    },
+    {
+     "letter": "C",
+     "name": "Play Others",
+     "desc": "",
+     "pics": []
+    },
+    {
+     "letter": "D",
+     "name": "Challenge",
+     "desc": "",
+     "pics": []
+    },
+    {
+     "letter": "E",
+     "name": "Rivals",
+     "desc": "",
+     "pics": []
+    },
+    {
+     "letter": "F",
+     "name": "Match",
+     "desc": "",
+     "pics": []
+    },
+    {
+     "letter": "G",
+     "name": "Multiplayer + Vs Computer",
+     "desc": "Today's game: two separate buttons on Home.",
+     "pics": [],
+     "orig": true
+    }
+   ]
+  },
+  {
+   "id": "name-pet",
+   "cat": "Names",
+   "title": "What should we call the pet page?",
+   "changes": "The page where you switch pets and dress them up. Testers didn't understand the old name, \"Locker\".",
+   "options": [
+    {
+     "letter": "A",
+     "name": "My Pet",
+     "desc": "The name in the test build.",
+     "pics": []
+    },
+    {
+     "letter": "B",
+     "name": "Change Pet",
+     "desc": "",
+     "pics": []
+    },
+    {
+     "letter": "C",
+     "name": "Dress up",
+     "desc": "",
+     "pics": []
+    },
+    {
+     "letter": "D",
+     "name": "Locker",
+     "desc": "Today's game name.",
+     "pics": [],
+     "orig": true
+    }
+   ]
+  },
+  {
+   "id": "versus-opens",
+   "cat": "Unlocking",
+   "title": "When should a new player be able to play against others?",
+   "changes": "The Versus button stays hidden until the player has won some boards on their own.",
+   "options": [
+    {
+     "letter": "A",
+     "name": "After 1 win",
+     "desc": "How the test build works.",
+     "pics": []
+    },
+    {
+     "letter": "B",
+     "name": "After 3 wins",
+     "desc": "More time to learn the puzzle first.",
+     "pics": []
+    },
+    {
+     "letter": "C",
+     "name": "Always there",
+     "desc": "Today's game: Multiplayer is on Home from the very first visit.",
+     "pics": [],
+     "orig": true
+    }
+   ]
+  },
+  {
+   "id": "rivals-unlock",
+   "cat": "Unlocking",
+   "title": "Should harder computer rivals open only after you beat easier ones?",
+   "changes": "Right now any rival can be picked from the start.",
+   "quanh": true,
+   "options": [
+    {
+     "letter": "A",
+     "name": "All open",
+     "desc": "Pick any rival any time, as now.",
+     "pics": []
+    },
+    {
+     "letter": "B",
+     "name": "Beat one to open the next",
+     "desc": "Win against Easy to open Normal, and so on.",
+     "pics": []
+    }
+   ]
+  },
+  {
+   "id": "home-path-difficulty",
+   "cat": "Game flow",
+   "title": "Should the board path replace picking a difficulty?",
+   "changes": "Today you pick a level before a board. With the path, the next board could simply be chosen for you.",
+   "quanh": true,
+   "options": [
+    {
+     "letter": "A",
+     "name": "Path replaces it",
+     "desc": "Tap Play and the path picks the next board.",
+     "pics": []
+    },
+    {
+     "letter": "B",
+     "name": "Keep both",
+     "desc": "The path is there, and you can still pick a level.",
+     "pics": []
+    }
+   ]
+  },
+  {
+   "id": "first-name",
+   "cat": "Game flow",
+   "title": "When should we ask a new player for a username?",
+   "changes": "Right now no name is needed to play the computer. It's asked the first time you play a real person.",
+   "quanh": true,
+   "options": [
+    {
+     "letter": "A",
+     "name": "Only when needed",
+     "desc": "Ask just before the first match against a real person, as now.",
+     "pics": []
+    },
+    {
+     "letter": "B",
+     "name": "Right at the start",
+     "desc": "Ask as soon as the game opens.",
+     "pics": []
+    }
+   ]
+  }
+ ]
+}

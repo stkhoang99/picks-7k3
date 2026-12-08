@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DoDoku Team Poll</title>
+<meta name="claude:search" content="A small team voting page for a puzzle game's new screens, laid out as one long scrolling list grouped in boxes by screen. Each question shows the options' pictures side by side, with a comment and reply thread under it, lettered A, B, C, with a vote button under each and live result bars showing who picked what. Questions are grouped in tabs by screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly game studio, a calm ballot, not a dashboard
+   IDEA: a game-show ballot card: lettered picks, a big tap-to-vote button, a tally board
+   PICTURE: the option screenshots themselves, large, side by side
+   COLOUR and TYPE: the game's cream, ink-brown outline, gold for the one action; Baloo 2 + Nunito
+   LAYOUT: tabs by screen, one question at a time, picks in a row (swipe on phones), results under each */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf3e3,#1d1712);--card:light-dark(#fffaf0,#2a221a);--well:light-dark(#f3e6cc,#352b21);
+--ink:light-dark(#3b2a1a,#f6ead6);--soft:light-dark(#7a6450,#bfa98f);--line:light-dark(#3b2a1a,#0c0906);
+--gold:#f3b737;--blue:#1f7ae0;--coral:#ec6a3c;--coral2:#c2502a;--blue2:#1663bd;--gold2:#d9921b;--green:light-dark(#2f7d4f,#5cc489);--chip:light-dark(#ead9b8,#42352a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(24px,4vw,34px)}h2{font-size:clamp(22px,3.4vw,32px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.wrap{max-width:none;margin:0 auto;padding:18px max(4vw,14px) 40px}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.who{display:flex;gap:8px;align-items:center;font-weight:700;color:var(--soft);font-size:14px}
+.who button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;font-weight:800}
+.sub{color:var(--soft);margin:4px 0 0;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scrollbar-width:none}
+.tab{flex:none;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:800;display:flex;gap:8px;align-items:center}
+.tab[aria-selected=true]{background:var(--line);color:light-dark(#fff6e4,#f6ead6)}
+.tab .n{font-size:12px;background:var(--chip);color:var(--ink);border-radius:999px;padding:1px 8px}
+.tab .n.ok{background:var(--green);color:#fff}
+.bar{flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 4px;font-weight:800;color:var(--soft);font-size:14px}
+.prog{flex:1;height:10px;background:var(--well);border:2px solid var(--line);border-radius:99px;overflow:hidden;max-width:260px}
+.prog i{display:block;height:100%;background:var(--green);transition:width .3s}
+.q{margin-top:10px}
+.changes{margin:8px 0 16px;color:var(--soft)}.changes b{color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.opt{background:var(--card);border:3px solid var(--line);border-radius:20px;box-shadow:0 5px 0 var(--line);display:flex;flex-direction:column;overflow:hidden}
+.opt.mine{border-color:var(--green);box-shadow:0 5px 0 var(--green)}
+.pic{position:relative;background:var(--well);border:0;padding:0;display:block;width:100%;aspect-ratio:16/10;border-bottom:3px solid var(--line)}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+.pic .more{position:absolute;right:10px;bottom:10px;background:var(--line);color:#fff6e4;font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px}
+.opt.tall .pic{aspect-ratio:auto;height:min(62vh,520px)}
+.opts:not(.tallg):not(:has(.pic)){grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.opts.tallg{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.hero{display:block;width:100%;border:3px solid var(--line);border-radius:20px;background:var(--well);padding:0;overflow:hidden;margin-bottom:16px;box-shadow:0 5px 0 var(--line)}.hero img{width:100%;max-height:70vh;object-fit:contain;display:block}
+.pic.word{aspect-ratio:auto;min-height:96px;display:grid;place-items:center;font:800 clamp(26px,4vw,38px)/1.1 "Baloo 2",sans-serif;padding:16px;text-align:center}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.head{display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
+.L{flex:none;width:38px;height:38px;border-radius:12px;border:2.5px solid var(--line);background:var(--gold);color:#3b2a1a;display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif}
+.name{font-weight:800;font-size:18px}.opt:not(:has(.pic)) .name{font:800 22px/1.1 "Baloo 2",sans-serif}
+.desc{margin:0;color:var(--soft);font-size:15px;flex:1}
+.vote{border:2.5px solid var(--line);border-radius:14px;min-height:48px;font-weight:800;font-size:17px;background:var(--card);box-shadow:0 3px 0 var(--line);transition:transform .08s}
+.vote:active{transform:translateY(3px);box-shadow:none}
+.vote.go{background:var(--blue);color:#fff}.opt.mine .vote{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 3px 0 light-dark(#1f5535,#2f7d4f)}
+.vote:disabled{opacity:.5;cursor:default}
+.res{display:flex;flex-direction:column;gap:4px}
+.track{height:14px;background:var(--well);border-radius:99px;border:2px solid var(--line);overflow:hidden}
+.track i{display:block;height:100%;background:var(--gold2);transition:width .4s}
+.opt.mine .track i{background:var(--green)}
+.cnt{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--soft);gap:8px}
+.voters{font-size:13px;color:var(--soft);min-height:1.2em}
+.why{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.why input{flex:1 1 240px;font:inherit;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:46px}
+.why button{background:var(--coral)!important;color:#fff;border-color:var(--coral2)!important;font-size:17px}
+.why input{border-color:var(--coral)!important}
+.why button,.nav button{border:2.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:800;min-height:46px;padding:0 18px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.nav .next{background:var(--gold)}
+.note{background:var(--well);border:2px dashed var(--soft);border-radius:14px;padding:10px 14px;margin-top:14px;font-size:14px}
+.talk{margin-top:22px;background:light-dark(#fff4ec,#3a2a22);border:3px solid var(--coral);border-radius:20px;padding:14px 16px;box-shadow:0 4px 0 var(--coral2)}
+.talk h3{margin:0 0 8px;font:800 21px "Baloo 2",sans-serif;color:light-dark(#b8441c,#ffb08f)}
+.cm{border-top:2px dashed var(--chip);padding:10px 0}.cm:first-of-type{border-top:0}
+.cm .meta{font-size:13px;font-weight:800;color:var(--soft);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cm .meta b{color:var(--ink);font-size:15px}.chipL{background:var(--gold);color:#3b2a1a;border:2px solid var(--line);border-radius:8px;padding:0 6px;font-size:12px}
+.cm p{margin:4px 0 2px;overflow-wrap:anywhere}
+.cm .rp{margin-left:18px;padding-left:12px;border-left:3px solid var(--chip);margin-top:6px}
+.lnk{border:0;background:none;color:var(--soft);font-weight:800;font-size:13px;padding:6px 8px;min-height:32px;text-decoration:underline}
+.empty{color:var(--soft);font-size:14px;margin:0 0 6px}
+.replying{font-size:13px;font-weight:800;color:var(--soft);margin-top:8px}
+dialog{border:3px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:20px;max-width:min(440px,92vw)}
+dialog::backdrop{background:rgb(20 12 4/.6)}
+.pick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+.pick button{border:2.5px solid var(--line);border-radius:12px;background:var(--well);min-height:48px;font-weight:800}
+.pick button[aria-pressed=true]{background:var(--gold)}
+#other{width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+#ok{margin-top:12px;width:100%;border:2.5px solid var(--line);border-radius:14px;background:var(--gold);min-height:48px;font-weight:800;font-size:17px;color:#3b2a1a}
+#big{padding:8px;max-width:96vw;max-height:94vh;width:auto}#big img{max-width:100%;max-height:82vh;display:block;margin:0 auto;border-radius:10px}
+#big .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 4px 0;font-weight:800}
+#big button{border:2px solid var(--line);border-radius:10px;background:var(--well);min-height:40px;padding:0 14px;font-weight:800}
+.swipe.wide{display:block}.swipe{display:none;font-size:13px;color:var(--soft);font-weight:700;margin:-8px 0 8px}
+@media(max-width:640px){.opts:not(.tallg):not(:has(.pic)) .opt{flex:0 0 58%}
+.opts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;margin:0 -14px;padding-inline:14px}
+.opt{flex:0 0 86%;scroll-snap-align:center}.swipe{display:block}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 calc(-1*max(4vw,14px));padding:10px max(4vw,14px)}
+.cat{margin-top:26px;background:var(--well);border:3px solid var(--line);border-radius:26px;padding:clamp(14px,2.5vw,26px);scroll-margin-top:76px}
+.cat>h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cat>h2 small{font:800 14px Nunito,sans-serif;color:var(--soft)}
+.qq{margin-top:18px;padding:clamp(12px,2vw,20px);background:var(--card);border:3px solid var(--line);border-radius:20px;box-shadow:0 4px 0 var(--line);scroll-margin-top:calc(var(--tabsh,200px) + 14px)}.qq:first-of-type{margin-top:10px}
+.qq h3.t{font:800 clamp(20px,2.8vw,26px)/1.1 "Baloo 2",sans-serif;margin:0;display:flex;gap:10px;align-items:baseline}
+.qq h3.t .num{flex:none;color:var(--soft);font-size:.8em}
+.qq h3.t .ok{flex:none;font:800 13px Nunito,sans-serif;background:var(--green);color:#fff;border-radius:99px;padding:2px 10px}
+.hint{font-size:13px;color:var(--soft);font-weight:700;margin:6px 0 0}
+.top{position:fixed;right:14px;bottom:14px;border:2.5px solid var(--line);border-radius:99px;background:var(--gold);font-weight:800;min-height:46px;padding:0 16px;box-shadow:0 3px 0 var(--line);color:#3b2a1a}
+.st{font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px;border:2px solid var(--line);margin-left:auto;white-space:nowrap}
+.st.b{background:var(--green);color:#fff;border-color:var(--green)}.st.p{background:var(--chip)}
+.playlink{display:inline-flex;align-items:center;gap:6px;margin-top:10px;border:2.5px solid var(--line);border-radius:12px;background:var(--green);color:#fff;font-weight:800;padding:10px 16px;text-decoration:none;box-shadow:0 3px 0 light-dark(#1f5535,#2f7d4f)}
+.hero-band{background:linear-gradient(180deg,light-dark(#d9eef7,#1f2a33),var(--bg));border-bottom:0}
+.hero-band .wrap{padding-bottom:6px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:16px 0 4px;padding:0;list-style:none}
+.how li{background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.how .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);border:2px solid var(--line);display:grid;place-items:center;font:800 16px "Baloo 2",sans-serif;color:#3b2a1a}
+.pages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.pg{border:3px solid var(--line);border-radius:16px;background:var(--card);padding:10px 14px;text-align:left;min-height:56px;display:flex;flex-direction:column;gap:2px}
+.pg b{font:800 18px "Baloo 2",sans-serif}.pg span{font-size:13px;font-weight:700;color:var(--soft)}
+.pg[aria-current=true]{background:var(--line);color:light-dark(#fff6e4,#f6ead6)}.pg[aria-current=true] span{color:light-dark(#e8d6b8,#bfa98f)}
+.catinfo{margin:4px 0 0;color:var(--soft);font-size:15px}
+.qchip{flex:none;font:800 12px Nunito,sans-serif;background:var(--chip);border-radius:99px;padding:2px 10px;color:var(--ink)}
+.endcard{margin-top:26px;text-align:center;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 5px 0 var(--line)}
+.endcard h2{margin-bottom:6px}.endcard p{color:var(--soft);margin:0 0 14px}
+.bigbtn{border:2.5px solid var(--line);border-radius:14px;background:var(--gold);color:#3b2a1a;font-weight:800;font-size:18px;min-height:52px;padding:0 24px;box-shadow:0 3px 0 var(--line)}
+@media(max-width:600px){.how{grid-template-columns:1fr}.how li{padding:8px 10px}}
+.ballot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;padding:8px 14px;background:var(--card);border:3px solid var(--blue);border-radius:18px;box-shadow:0 4px 0 var(--blue2)}
+.ballot .lab{font:800 18px "Baloo 2",sans-serif;margin-right:4px}
+.ballot .bb{min-width:54px;min-height:50px;border:3px solid var(--line);border-radius:14px;background:var(--blue);color:#fff;font:800 22px "Baloo 2",sans-serif;box-shadow:0 3px 0 var(--line);padding:0 12px}
+.ballot .bb:active{transform:translateY(3px);box-shadow:none}
+.ballot .bb.on{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 3px 0 light-dark(#1f5535,#2f7d4f)}
+.ballot .bb.off{background:var(--card);color:var(--ink)}
+.ballot .bb:disabled{opacity:.45}
+.ballot .msg{flex-basis:100%;font-size:15px;font-weight:800;color:var(--blue2)}
+.ballot.done{border-color:var(--green);box-shadow:0 4px 0 var(--green)}.ballot.done .msg{color:var(--green)}
+.votedpill{flex:none;align-self:center;font-weight:800;font-size:14px;background:var(--gold);color:#3b2a1a;border:2px solid var(--line);border-radius:99px;padding:8px 14px;white-space:nowrap}
+#status{background:light-dark(#fff1c9,#4a3a17);border:3px solid var(--gold2);border-style:solid;font-weight:700;font-size:15px;color:var(--ink)}
+.opt{position:relative}
+.pv{display:block;width:100%;border:0;border-bottom:3px solid var(--line);background:var(--blue);color:#fff;font:800 19px "Baloo 2",sans-serif;min-height:54px;padding:6px 12px;line-height:1.1}
+.pv small{display:block;font:700 12px Nunito,sans-serif;opacity:.9}
+.pv:hover{background:var(--blue2)}
+.pv.on{background:var(--green)}
+.pv:disabled{opacity:.6}
+.opts.tallg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:12px}
+.opts.tallg>.opt{flex:0 0 clamp(210px,23%,290px);scroll-snap-align:start}
+@media(max-width:640px){.swipe.wide{display:none}.opts.tallg>.opt{flex:0 0 64%}.opt.tall .pic{height:min(48vh,420px)}.pv{font-size:17px;min-height:48px}}
+.pg.res{border-color:var(--blue)}.pg.res b{color:var(--blue2)}.pg.res[aria-current=true]{background:var(--blue);border-color:var(--blue)}.pg.res[aria-current=true] b,.pg.res[aria-current=true] span{color:#fff}
+.tab.rbtn{background:var(--blue);color:#fff;border-color:var(--blue2)}
+.rq{background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px}
+.rq h3{margin:0 0 8px;font:800 17px/1.2 Nunito,sans-serif}.rq h3 small{color:var(--soft);font-size:13px;white-space:nowrap}
+.rr{display:grid;grid-template-columns:30px minmax(0,9em) minmax(60px,1fr) 28px;gap:4px 8px;align-items:center;padding:3px 0}
+.L.sm{width:26px;height:26px;font-size:15px;border-radius:8px;border-width:2px}
+.rn{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rt{height:14px;background:var(--well);border:2px solid var(--line);border-radius:99px;overflow:hidden}.rt i{display:block;height:100%;background:var(--blue)}
+.rr.lead .rt i{background:var(--green)}.rr.lead .rn{color:var(--green)}
+.rc{font-weight:800;text-align:right}.rw{grid-column:2/-1;font-size:12px;color:var(--soft)}.rw:empty{display:none}
+@media(max-width:600px){.pages{grid-template-columns:1fr 1fr}.pg.res{grid-column:1/-1}}
+.pv.ask{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--blue2);padding:8px}
+.pv.ask .yn{display:flex;gap:8px;width:100%}
+.pv.ask .yn button{flex:1;min-height:44px;border:2.5px solid #fff;border-radius:12px;font:800 17px "Baloo 2",sans-serif;cursor:pointer}
+.pv.ask [data-yes]{background:var(--green);color:#fff}.pv.ask [data-no]{background:#fff;color:var(--ink)}
+.sub,.changes,.catinfo,.how{max-width:1100px}
+@media(min-width:641px){.opts.tallg{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);overflow-x:auto}
+.opts.tallg>.opt{flex:none;min-width:0;overflow:hidden}.opt.tall .pic{position:relative;overflow:hidden}.opt.tall .pic img{position:absolute;inset:0}.swipe.wide{display:none}.opt.tall .pic{height:min(60vh,560px)}}
+.who{font-size:17px;color:var(--ink);flex-wrap:wrap}.who button{font:800 22px "Baloo 2",sans-serif;min-height:52px;padding:4px 20px;border-width:3px;background:var(--gold);color:#3b2a1a;box-shadow:0 3px 0 var(--line)}
+.who small{flex-basis:100%;text-align:right;font-size:12px;color:var(--soft)}
+.playlink{font:800 20px "Baloo 2",sans-serif;padding:12px 22px;min-height:54px;margin-top:14px}
+.counter{display:flex;align-items:center;gap:12px;flex:1;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 14px;box-shadow:0 3px 0 var(--line)}
+.counter b{font:800 clamp(20px,3vw,26px) "Baloo 2",sans-serif;white-space:nowrap}
+.counter .cbar{flex:1;height:16px;background:var(--well);border:2px solid var(--line);border-radius:99px;overflow:hidden}.counter .cbar i{display:block;height:100%;background:var(--green);transition:width .3s}
+.counter.all{border-color:var(--green);box-shadow:0 3px 0 var(--green)}
+.pv .vc{display:block;font:800 12px Nunito,sans-serif;opacity:.95}
+.crown{display:inline-block;background:#ffd84a;color:#3b2a1a;border-radius:99px;padding:0 8px;margin-left:4px;font-size:11px}
+#tabs{flex-wrap:wrap;gap:8px 14px;align-items:stretch}
+#tabs .counter{flex:1 1 380px}
+#tabs .who{flex:1 1 380px;display:flex;align-items:center;gap:10px;flex-wrap:nowrap;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:6px 12px;box-shadow:0 3px 0 var(--line)}
+#tabs .who>span{font:800 18px "Baloo 2",sans-serif;white-space:nowrap}
+#tabs .who button{flex:1;min-width:0;font:800 26px "Baloo 2",sans-serif;min-height:52px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tabs .who small{flex:0 1 auto;flex-basis:auto;text-align:right;font-size:12px;max-width:110px}
+.howvote{margin:12px 0 0;display:inline-block;padding:10px 16px;border-radius:14px;background:light-dark(#e4efff,#1f2b3d);border:2.5px solid var(--blue);color:var(--ink);font:800 clamp(20px,2.4vw,26px)/1.3 "Baloo 2",sans-serif;padding:12px 20px;border-width:3px;box-shadow:0 4px 0 var(--blue2)}.howvote b{color:var(--blue2)}
+@media(min-width:900px){.howvote{margin-left:14px;vertical-align:bottom}}
+.playlink{flex-direction:column;align-items:flex-start;gap:2px}.playlink small{font:600 14px system-ui,sans-serif;opacity:.95}
+@media(max-width:600px){.pvs b{font-size:18px}#tabs .who small{display:none}#tabs .who button{font-size:24px}#tabs{padding-top:8px;padding-bottom:8px}#tabs .counter{padding:6px 12px}}
+.st.o{background:#c8392f;color:#fff;border-color:#c8392f}
+.cm{border:0!important;background:var(--card);border-radius:14px;padding:12px 14px!important;margin-top:10px;box-shadow:0 2px 0 var(--coral2);border-left:6px solid var(--coral)!important}
+.cm .meta b{font-size:17px;color:var(--ink)}
+.cm p{font-size:17px;line-height:1.45;margin:6px 0 4px;color:var(--ink)}
+.cm .rp{margin-left:10px;padding-left:0;border-left:0}
+.cm .rp>.cm{background:light-dark(#eef5ff,#22303f);border-left-color:var(--blue)!important;box-shadow:0 2px 0 var(--blue2)}
+.cm .rp>.cm::before{content:"↳ reply";display:block;font-size:12px;font-weight:800;color:var(--blue2);margin-bottom:2px}
+.lnk{font-size:14px}
+.mv{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.mv button{flex:0 0 auto;width:34px;height:30px;border-radius:9px;border:2px solid var(--ink);background:light-dark(#fff,#2a2a33);color:var(--ink);font-weight:900;cursor:pointer;padding:0}
+.grip{flex:1;text-align:center;font-size:13px;font-weight:800;color:var(--blue2);background:light-dark(#e4efff,#1f2b3d);border:2px dashed var(--blue);border-radius:9px;padding:5px 4px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next2{margin:4px 0 10px;padding:8px 14px;border-radius:12px;background:light-dark(#e4efff,#1f2b3d);color:var(--blue2);font:800 17px "Baloo 2",sans-serif;border:2px solid var(--blue)}
+.pv.ask.k2{background:light-dark(#e4efff,#1f2b3d);color:var(--blue2)}
+.pvs{display:flex;gap:8px;padding:10px 8px;border-bottom:3px solid var(--line);background:light-dark(#f6efe3,#26222a)}
+.pvs>*{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid var(--line);border-radius:16px;cursor:pointer;padding:10px 4px 8px;min-height:72px;line-height:1.05;position:relative;font-family:"Baloo 2",sans-serif;box-shadow:0 5px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.pvs>button:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.pvs b{font-size:23px;font-weight:800;white-space:nowrap;text-shadow:0 1px 0 rgba(0,0,0,.12)}.pvs small{white-space:nowrap;font:700 13px system-ui,sans-serif;opacity:.92;margin-top:2px}
+.pvs .h1{background:linear-gradient(180deg,#4b9bf2,#1f7ae0 55%,#1663bd);color:#fff}
+.pvs .h2{background:linear-gradient(180deg,light-dark(#f4f9ff,#2a3a52),light-dark(#d9e8ff,#1f2b3d));color:var(--blue2);border-color:var(--blue);box-shadow:0 5px 0 var(--blue2)}
+.pvs .h1.dim{background:linear-gradient(180deg,light-dark(#e2dcd3,#55505a),light-dark(#c9c1b6,#47424b));color:light-dark(#5e564d,#c9bfb3)}
+.pvs .h1.on{background:linear-gradient(180deg,#4fb57a,#2f7d4f)}
+.pvs .h2.on{background:linear-gradient(180deg,light-dark(#effaf3,#24402f),light-dark(#d3f0de,#1f3528));color:var(--green);border-color:var(--green);box-shadow:0 5px 0 #1f5535}
+.pvs .h2:disabled{background:light-dark(#e8e1d6,#3a363d);color:light-dark(#8a8075,#9d958c);border-color:light-dark(#c9bcae,#5a5560);box-shadow:0 3px 0 light-dark(#c9bcae,#5a5560);cursor:default}
+.pvs.ro>*{cursor:default}
+.pvs .k{font:800 12px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.9}.pvs b{font-size:30px!important;line-height:1}.pvs>*{padding:10px 6px 9px!important;min-height:88px!important;gap:3px}.pvs small{font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:600px){.pvs b{font-size:26px!important}.pvs>*{min-height:82px!important}}
+.opt{container-type:inline-size}
+@container (max-width:260px){.pvs{flex-direction:column;gap:8px}.pvs>*{flex-direction:row!important;flex-wrap:wrap;min-height:50px!important;gap:0 6px;padding:6px 4px!important}.pvs b{font-size:22px!important}.pvs small{flex-basis:100%;text-align:center}}
+.counter{cursor:pointer;flex-wrap:wrap;text-align:left;font:inherit;color:inherit}.counter .hint{flex-basis:100%;font:700 13px system-ui,sans-serif;color:var(--blue2);margin-top:-2px}
+.qq.pulse{animation:pulse 1.6s ease}
+@keyframes pulse{0%,100%{box-shadow:0 4px 0 var(--line)}30%,70%{box-shadow:0 0 0 6px var(--blue),0 0 24px 6px rgba(31,122,224,.55)}}
+@media(max-width:600px){.pvs{gap:6px;padding:8px 6px}.pvs b{font-size:18px}.pvs small{font-size:12px}.pvs>*{min-height:64px;padding:8px 2px 6px}}
+.pv2{display:block;width:100%;margin:0;border:0;border-bottom:3px solid var(--line);background:light-dark(#e4efff,#1f2b3d);color:var(--blue2);font:800 15px "Baloo 2",sans-serif;padding:6px 8px;cursor:pointer;min-height:40px}
+.pv2 small{font:600 12px system-ui,sans-serif;opacity:.8;margin-left:4px}
+.pv2.on{background:#c9a227;color:#2b2010}.pv2.on small{opacity:1}
+.pv2.ask{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;color:var(--ink)}
+.pv2.ask .yn button{border:2px solid var(--line);border-radius:9px;padding:4px 10px;font-weight:800;min-height:34px}
+.pv2.ask [data-yes]{background:var(--green);color:#fff}.pv2.ask [data-no]{background:#fff;color:var(--ink)}
+.voters .w2{display:block;color:#a07d10;font-weight:700}
+.mv.pin{justify-content:center;font-size:13px;font-weight:800;color:#c8392f;border:2px solid #e8a39c;border-radius:9px;min-height:30px;background:light-dark(#fdecea,#3a2222)}
+.opt.orig{border-color:#c8392f!important}
+.L.lo{width:auto!important;padding:0 10px;background:#c8392f!important;color:#fff!important;font-size:15px}
+.opt.drag{border:4px dashed var(--blue)!important;background:light-dark(#e4efff,#1f2b3d)!important;box-shadow:none!important}
+.opt.drag>*{visibility:hidden}
+.opt.drag::after{content:"Drop here";position:absolute;inset:0;display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif;color:var(--blue)}
+.opt{position:relative}
+.ghost{position:fixed!important;z-index:50;pointer-events:none;margin:0;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease;transform-origin:50% 20%;border-radius:18px}
+.ghost.up{transform:scale(1.06) rotate(-2.5deg);box-shadow:0 22px 40px rgba(30,20,10,.45),0 0 0 4px var(--blue)}
+.opts.dragging{scroll-snap-type:none!important}.opts.dragging .grip{cursor:grabbing}
+.reord{margin:8px 0 0;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.reord span{color:light-dark(#6b6157,#c9bfb3)}
+.endcard .jumpbig{display:flex;flex-direction:column;align-items:center;margin:14px auto 0;font:800 22px "Baloo 2",sans-serif;color:#fff;background:linear-gradient(#4a8ff0,#2f6fd0);border:3px solid var(--line);border-radius:18px;padding:10px 22px;box-shadow:0 5px 0 var(--line);cursor:pointer;max-width:100%}
+.endcard .jumpbig small{font:700 13px system-ui,sans-serif;opacity:.9}.endcard .jumpbig.done{background:linear-gradient(#5cc46a,#3a9a48)}
+.endcard .jumpbig:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.misschips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:12px;font-weight:700}
+.misschips button{font:800 18px "Baloo 2",sans-serif;min-width:44px;min-height:44px;border:3px solid var(--line);border-radius:12px;background:var(--card);box-shadow:0 3px 0 var(--line);cursor:pointer;color:var(--ink)}
+#tabs .livebtn{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:3px solid var(--line);border-radius:18px;padding:6px 16px;background:linear-gradient(#ffe27a,#f2b736);color:#3b2a1a;box-shadow:0 4px 0 var(--line);cursor:pointer;line-height:1.05}
+#tabs .livebtn .lb1{font:800 22px "Baloo 2",sans-serif;white-space:nowrap}#tabs .livebtn small{font:700 12px system-ui,sans-serif;white-space:nowrap}
+#tabs .livebtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+#tabs .counter{flex:1 1 260px}
+@media(max-width:600px){#tabs .livebtn{flex:1 1 100%;flex-direction:row;gap:10px;padding:5px 12px}#tabs .livebtn .lb1{font-size:19px}}
+#livePanel{position:fixed;inset:0;z-index:60}
+#livePanel .lpshade{position:absolute;inset:0;background:rgba(30,20,10,.45)}
+#livePanel .lpsheet{position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(640px,100%);max-height:88vh;display:flex;flex-direction:column;background:var(--card);border:3px solid var(--line);border-top:0;border-radius:0 0 24px 24px;box-shadow:0 8px 0 var(--line);animation:lpdown .22s ease-out}
+@keyframes lpdown{from{transform:translate(-50%,-30px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.lphead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 8px;background:linear-gradient(#ffe27a,#f2b736);color:#3b2a1a;border-bottom:3px solid var(--line)}
+.lphead b{display:block;font:800 26px "Baloo 2",sans-serif;line-height:1}.lphead small{font:700 13px system-ui,sans-serif}
+.lpx{width:48px;height:48px;border-radius:14px;border:3px solid var(--line);background:var(--card);font:800 20px system-ui;cursor:pointer;color:var(--ink)}
+.lpcols,.lprow{display:grid;grid-template-columns:34px minmax(0,1fr) 74px 74px;gap:8px;align-items:center}
+.lpcols{padding:6px 14px 2px;font:800 13px system-ui,sans-serif;color:var(--soft);text-align:center}
+.lplist{overflow-y:auto;padding:4px 10px 6px}
+.lprow{width:100%;text-align:left;border:0;border-bottom:2px solid var(--well);background:none;padding:8px 4px;cursor:pointer;color:var(--ink);font:inherit}
+.lprow:hover{background:var(--well)}
+.lpn{font:800 22px "Baloo 2",sans-serif;color:var(--blue2);text-align:center}
+.lpt{font:700 14px/1.25 system-ui,sans-serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.lpt em{display:block;font-style:normal;color:#c8392f;font-size:12px}
+.lv{display:flex;align-items:baseline;justify-content:center;gap:5px;border-radius:12px;padding:5px 4px;border:2px solid var(--line)}
+.lv b{font:800 20px "Baloo 2",sans-serif}.lv i{font:800 14px system-ui;font-style:normal}
+.lv.k1{background:linear-gradient(#4a8ff0,#2f6fd0);color:#fff}.lv.k2{background:light-dark(#e4efff,#1f2b3d);color:var(--blue2)}
+.lv.none{background:none;border-style:dashed;color:var(--soft);font-weight:800}
+.lpfoot{margin:0;padding:8px 16px 12px;font:700 13px system-ui,sans-serif;color:var(--soft);text-align:center}
+</style>
+</head>
+<body>
+<div class="hero-band"><div class="wrap">
+<header><div><h1 id="title">DoDoku team poll</h1><p class="sub" id="sub">Loading the questions…</p><a class="playlink" id="play" href="#" target="_blank" rel="noopener" hidden><span>▶ Play the new version (test it)</span><small>Opens the playable game with these changes. Pictures marked "Built" are in it.</small></a><p class="howvote">🗳 You get a <b>1st choice</b> and a <b>2nd choice</b>. 2nd is optional.</p></div></header>
+</div></div>
+<div class="wrap" style="padding-top:0">
+<nav class="tabs" id="tabs" aria-label="Jump to a screen"></nav>
+<div id="status" class="note" hidden></div>
+<main id="list"></main>
+</div>
+<button class="top" id="topBtn" type="button" hidden>↑ Top</button>
+<dialog id="nameDlg"><h2>Who's voting?</h2><p class="sub">Asked once. It shows beside your picks so the team knows who chose what.</p>
+<div class="pick" id="pick"></div><input id="other" placeholder="Or type your name" maxlength="24" autocomplete="name">
+<button id="ok" type="button">Start voting</button></dialog>
+<dialog id="big"><img id="bigImg" alt=""><div class="row"><span id="bigCap"></span><span><button id="bigNext" type="button">Next picture</button> <button id="bigClose" type="button">Close</button></span></div></dialog>
+<script>
+(function(){
+  var EXEC='https://script.google.com/macros/s/AKfycbwg6tHgpl2nvpTnnRjIdMdI3lsuJFtDKzqPf79ExgNtQ-O_PPWMe2Kr13sRf1shcLGHzA/exec',K='dodoku-poll-uid',uid=null;try{uid=localStorage.getItem(K)}catch(e){}
+  if(!uid){uid='w'+Math.random().toString(36).slice(2,12)+Date.now().toString(36);try{localStorage.setItem(K,uid)}catch(e){}}
+  var subs=[],timer=null;
+  function pull(){fetch(EXEC+'?api=votes&t='+Date.now(),{credentials:'omit'}).then(function(r){return r.json()}).then(function(r){var snap={docs:r.map(function(x){return {id:x.id,data:function(){return x.data}}})};subs.forEach(function(s){s.ok(snap)})}).catch(function(e){subs.forEach(function(s){s.err&&s.err(e)})})}
+  window.claude={use:async function(n){
+    if(n==='user')return {id:async function(){return uid},can:async function(){return true}};
+    return {collection:function(){return {onSnapshot:function(ok,err){subs.push({ok:ok,err:err});pull();if(!timer)timer=setInterval(pull,15000);return function(){}}}},
+      doc:function(p){return {set:function(d){return fetch(EXEC,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:p.split('/')[1],doc:d})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||'save failed');setTimeout(pull,300)})}}}}
+  }};
+})();
+</script>
+<script>
+{
+const $=s=>document.getElementById(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAMES=['Quanh','Toang','Lisa','Steve'];
+let ask=null,ro=false,pg=0,P=null,uid=null,db=null,mine=null,all=[],myName='',busy=false,big={pics:[],i:0,cap:''};const replyTo={};
+try{myName=localStorage.getItem('dodoku-poll-name')||''}catch(e){}
+const myPick=id=>mine?.picks?.[id];
+let ORD={},drag=null,later=false;try{ORD=JSON.parse(localStorage.getItem('dodoku-poll-order')||'{}')||{}}catch(e){}
+const saveOrd=()=>{try{localStorage.setItem('dodoku-poll-order',JSON.stringify(ORD))}catch(e){}};
+function ordered(q){const pin=q.options.filter(x=>x.orig),rest=q.options.filter(x=>!x.orig),o=ORD[q.id];if(!o)return [...pin,...rest];const k=o.map(L=>rest.find(x=>x.letter===L)).filter(Boolean);return [...pin,...k,...rest.filter(x=>!k.includes(x))]}
+const canVote=()=>!!db&&!ro;
+const QN=id=>P.questions.findIndex(q=>q.id===id)+1;
+const pageQs=i=>P.questions.filter(q=>P.pages[i].cats.includes(q.cat));
+function status(t){const s=$('status');s.hidden=!t;s.textContent=t||''}
+const when=t=>t?new Date(t).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+function qHtml(q){
+  const tally={},who={},t2={},w2={};for(const o of q.options){tally[o.letter]=0;who[o.letter]=[];t2[o.letter]=0;w2[o.letter]=[]}
+  const cms=[];const rows=[...all.filter(v=>v.id!==uid),...(mine?[{...mine,id:uid}]:[])];
+  for(const v of rows){const p=v.picks?.[q.id];if(p&&p in tally){tally[p]++;who[p].push(v.name||'Someone')}const p2=v.picks2?.[q.id];if(p2&&p2!==p&&p2 in t2){t2[p2]++;w2[p2].push(v.name||'Someone')}
+    const w=v.notes?.[q.id];if(w)cms.push({id:v.id+'-note',uid:v.id,name:v.name||'Someone',pick:p,text:w,at:0});
+    for(const c of (v.comments||[]))if(c&&c.qid===q.id)cms.push({...c,uid:v.id,name:v.name||'Someone',pick:p})}
+  cms.sort((a,b)=>a.at-b.at);const tops=cms.filter(c=>!c.re||!cms.some(x=>x.id===c.re)),kids=id=>cms.filter(c=>c.re===id);
+  const one=c=>`<div class="cm"><div class="meta"><b>${esc(c.name)}</b>${c.pick?`<span class="chipL">voted ${esc(q.tagOf(c.pick))}</span>`:''}<span>${esc(when(c.at))}</span></div><p>${esc(c.text)}</p>
+    ${db?`<button class="lnk" type="button" data-re="${esc(c.id)}" data-ren="${esc(c.name)}">Reply</button>`:''}${c.uid===uid&&!String(c.id).endsWith('-note')?`<button class="lnk" type="button" data-del="${esc(c.id)}">Delete</button>`:''}
+    ${kids(c.id).map(k=>`<div class="rp">${one(k)}</div>`).join('')}</div>`;
+  const votes=Object.values(tally).reduce((a,b)=>a+b,0),mp=myPick(q.id),rt=replyTo[q.id],topN=Math.max(0,...Object.values(tally));
+  const mp2=mine?.picks2?.[q.id]||null;
+  const vc=L=>`<span class="vc">1st ${tally[L]} · 2nd ${t2[L]}${tally[L]&&tally[L]===topN?'<span class="crown">👑 Leading</span>':''}</span>`;
+  return `<div class="qq" id="q-${esc(q.id)}" data-q="${esc(q.id)}"><h3 class="t"><span class="num">${QN(q.id)}.</span><span>${esc(q.title)}</span>${q.quanh?'<span class="qchip">Quanh decides</span>':''}${mp?`<span class="ok">✓ ${esc(q.tagOf(mp))}</span>`:''}</h3>
+  <p class="changes"><b>What changes:</b> ${esc(q.changes)}</p>
+  ${q.pic?`<button class="hero" type="button" data-hero="1" aria-label="Open the picture full size"><img src="${esc(q.pic)}" alt="${esc(q.title)}" loading="lazy"></button>`:''}
+  ${q.tall&&q.options.length>4?`<p class="swipe wide">More options to the right →</p>`:''}${q.tall?`<p class="swipe">Swipe sideways to compare every option →</p>`:""}
+  ${mp&&canVote()?`<p class="next2">${mp2?'✓ Thanks! Your 1st and 2nd votes are in.':'👉 Now pick your 2nd choice (optional)'}</p>`:''}<div class="opts ${q.tall?'tallg':''}" data-opts="${esc(q.id)}">${ordered(q).map(o=>{const pct=votes?Math.round(100*tally[o.letter]/votes):0;const has=o.pics&&o.pics.length;
+    return `<article class="opt ${mp===o.letter?'mine':''} ${q.tall?'tall':''} ${o.orig?'orig':''}" data-key="${esc(o.letter)}">
+    ${o.orig?`<div class="mv pin">📌 Stays first</div>`:`<div class="mv"><button type="button" data-mv="-1" aria-label="Move ${esc(o.tag)} left">◀</button><span class="grip" data-grip="1" title="Drag to move">⠿ Drag to compare</span><button type="button" data-mv="1" aria-label="Move ${esc(o.tag)} right">▶</button></div>`}
+    ${ask&&ask.q===q.id&&ask.l===o.letter?`<div class="pv ask ${ask.k===2?'k2':''}"><span>${ask.k===2?(mp2===o.letter?'Remove your 2nd vote for '+esc(o.tag)+'?':'Vote 2nd for '+esc(o.tag)+'?'):(mp===o.letter?'Remove your 1st vote for '+esc(o.tag)+'?':(mp?'Switch your 1st vote to ':'Vote 1st for ')+esc(o.tag)+'?')}</span><span class="yn"><button type="button" data-yes="1">✓ Yes</button><button type="button" data-no="1">✕ No</button></span></div>`
+      :canVote()?`<div class="pvs"><button type="button" class="h1 ${mp===o.letter?'on':mp?'dim':''}" data-v="${esc(o.letter)}"><span class="k">${mp===o.letter?'✓ Voted':'Vote'}</span><b>1st</b><small>${mp===o.letter?'undo':mp?'switch':tally[o.letter]+' vote'+(tally[o.letter]===1?'':'s')}${tally[o.letter]&&tally[o.letter]===topN?' 👑':''}</small></button><button type="button" class="h2 ${mp2===o.letter?'on':''}" data-v2="${esc(o.letter)}" ${mp===o.letter?'disabled':''}><span class="k">${mp2===o.letter?'✓ Voted':'Vote'}</span><b>2nd</b><small>${mp===o.letter?'your 1st':(mp2===o.letter?'undo':t2[o.letter]+' vote'+(t2[o.letter]===1?'':'s'))}</small></button></div>`
+      :`<div class="pvs ro"><span class="h1"><b>1st ${tally[o.letter]}</b><small>look only</small></span><span class="h2"><b>2nd ${t2[o.letter]}</b><small>look only</small></span></div>`}
+    ${has?`<button class="pic" type="button" data-big="${esc(o.letter)}" aria-label="Open ${esc(o.name)} full size"><img src="${esc(o.pics[0])}" alt="${esc(o.name)}" loading="lazy">${o.pics.length>1?`<span class="more">+${o.pics.length-1} more</span>`:''}</button>`
+      :''}
+    <div class="body"><div class="head"><span class="L ${o.orig?'lo':''}">${esc(o.tag)}</span><span class="name">${esc(o.name)}</span>${o.orig?'<span class="st o">Today\'s game</span>':o.built===true?'<span class="st b">Built</span>':o.built===false?'<span class="st p">Picture only</span>':''}</div>
+    <p class="desc">${esc(o.desc||'')}</p>
+    <div class="res"><div class="cnt"><span>1st ${tally[o.letter]} · 2nd ${t2[o.letter]}</span><span>${pct}%</span></div>
+    <div class="track"><i style="width:${pct}%"></i></div><div class="voters">${esc(who[o.letter].join(', '))}${w2[o.letter].length?`<span class="w2">2nd: ${esc(w2[o.letter].join(', '))}</span>`:''}</div></div></div></article>`}).join('')}</div>
+  ${ORD[q.id]?`<p class="reord"><button class="lnk" type="button" data-reset="1">↺ Reset order</button> <span>Only you see this order. Votes stay the same.</span></p>`:''}
+  <section class="talk"><h3>💬 Add a comment or change request</h3>
+  ${tops.length?tops.map(one).join(''):'<p class="empty">No comments yet. Like one but want a change? Tell the team here.</p>'}
+  ${db?`${rt?`<div class="replying">Replying to ${esc(rt.name)} <button class="lnk" type="button" data-nore="1">Cancel</button></div>`:''}<div class="why"><input id="why-${esc(q.id)}" maxlength="400" placeholder="${rt?'Write a reply':'e.g. I like B, but add a Shop button'}"><button type="button" data-post="1">${rt?'Reply':'Post comment'}</button></div>`:''}
+  </section></div>`;
+}
+function resultsHtml(voters){
+  return `<section class="cat"><h2>📊 Live results<small>${voters} voter${voters===1?'':'s'} so far</small></h2><p class="catinfo">Every question, with how many picked each option and who.</p>`+P.questions.map(q=>{
+    const t={},w={};for(const o of q.options){t[o.letter]=0;w[o.letter]=[]}
+    for(const v of all){const p=v.picks?.[q.id];if(p&&p in t){t[p]++;w[p].push(v.name||'Someone')}}
+    const tot=Object.values(t).reduce((a,b)=>a+b,0),top=Math.max(...Object.values(t));
+    return `<div class="rq"><h3><span class="num">${QN(q.id)}.</span> ${esc(q.title)} <small>${tot} vote${tot===1?'':'s'}</small></h3>${q.options.map(o=>{const c=t[o.letter],pct=tot?Math.round(100*c/tot):0;
+      return `<div class="rr ${c&&c===top?'lead':''}"><span class="L sm">${esc(o.letter)}</span><span class="rn">${esc(o.name)}</span><span class="rt"><i style="width:${pct}%"></i></span><span class="rc">${c}</span><span class="rw">${esc(w[o.letter].join(', '))}</span></div>`}).join('')}
+      <button class="lnk" type="button" data-goq="${esc(q.id)}">See pictures and comments ›</button></div>`}).join('')+`</section>`;
+}
+let liveOpen=false;
+function liveData(){const rows=[...all.filter(v=>v.id!==uid),...(mine?[{...mine,id:uid}]:[])],voters=rows.filter(v=>Object.keys(v.picks||{}).length).length;
+  const lead=(q,t)=>{const m=Math.max(0,...Object.values(t));if(!m)return null;return {L:Object.keys(t).filter(L=>t[L]===m).map(L=>q.tagOf(L)==='Original'?'Orig':q.tagOf(L)).join('/'),n:m}};
+  return {voters,qs:P.questions.map(q=>{const t1={},t2={};for(const o of q.options){t1[o.letter]=0;t2[o.letter]=0}
+    for(const v of rows){const p=v.picks?.[q.id],p2=v.picks2?.[q.id];if(p in t1)t1[p]++;if(p2&&p2!==p&&p2 in t2)t2[p2]++}
+    return {q,a:lead(q,t1),b:lead(q,t2),tot:Object.values(t1).reduce((x,y)=>x+y,0)}})}}
+function liveHtml(){const d=liveData();return `<button type="button" class="livebtn" data-live="1"><span class="lb1">🏆 Live count</span><small>${d.voters} voter${d.voters===1?'':'s'} · tap to see</small></button>`}
+function renderLive(){let el=$('livePanel');if(!liveOpen){if(el)el.remove();return}
+  if(!el){el=document.createElement('div');el.id='livePanel';document.body.appendChild(el)}
+  const d=liveData(),cell=(x,k)=>x?`<span class="lv ${k}"><b>${esc(x.L)}</b><i>${x.n}</i></span>`:`<span class="lv ${k} none">–</span>`;
+  el.innerHTML=`<div class="lpshade" data-liveclose="1"></div><div class="lpsheet" role="dialog" aria-label="Live count"><div class="lphead"><div><b>🏆 Live count</b><small>${d.voters} voter${d.voters===1?'':'s'} so far · the top pick per question</small></div><button type="button" class="lpx" data-liveclose="1">✕</button></div>
+  <div class="lpcols"><span></span><span></span><span>1st</span><span>2nd</span></div>
+  <div class="lplist">${d.qs.map(r=>`<button type="button" class="lprow ${myPick(r.q.id)?'':'miss'}" data-goq="${esc(r.q.id)}"><span class="lpn">${QN(r.q.id)}</span><span class="lpt">${esc(r.q.title)}${myPick(r.q.id)?'':'<em>You haven\'t voted</em>'}</span>${cell(r.a,'k1')}${cell(r.b,'k2')}</button>`).join('')}</div>
+  <p class="lpfoot">Tap a question to go to it.</p></div>`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-live]')){liveOpen=true;renderLive();return}
+  if(e.target.closest('[data-liveclose]')){liveOpen=false;renderLive();return}
+  const g=e.target.closest('#livePanel [data-goq]');if(g){liveOpen=false;renderLive();goQ(g.dataset.goq)}});
+function render(){
+  if(!P)return;if(drag){later=true;return}
+  const n=P.questions.filter(q=>myPick(q.id)).length,tot=P.questions.length;
+    $('tabs').innerHTML=`<div class="who"><span>🙋 Voting as</span><button id="whoBtn" type="button">${esc(myName||'Tap to pick your name')}</button><small>${myName?'Saved · tap to change':'Asked once'}</small></div><button type="button" class="counter ${n===tot?'all':''}" data-jump="1"><b>🗳 You voted ${n} of ${tot}</b><span class="cbar"><i style="width:${100*n/tot}%"></i></span><span class="hint">${n===tot?'✓ All done! Tap to go back to the top':'👉 Tap to jump to the next one you missed'}</span></button>`+liveHtml();document.documentElement.style.setProperty('--tabsh',$('tabs').offsetHeight+'px');renderLive();
+  const cats=P.pages.flatMap(g=>g.cats).filter(c=>P.questions.some(q=>q.cat===c));
+  // keep typed text and focus across live updates
+  const keep={};document.querySelectorAll('.why input').forEach(i=>{if(i.value)keep[i.id]=i.value});const foc=document.activeElement?.id;
+  const last=pg===P.pages.length-1,left=P.questions.length-n;
+  $('list').innerHTML=cats.map(c=>{const i=P.categories.indexOf(c),list=P.questions.filter(q=>q.cat===c),d=list.filter(q=>myPick(q.id)).length;
+    return `<section class="cat" id="cat-${i}"><h2>${esc(c)}<small>${d} of ${list.length} answered</small></h2>${P.catInfo?.[c]?`<p class="catinfo">${esc(P.catInfo[c])}</p>`:''}${list.map(qHtml).join('')}</section>`}).join('')+
+    `<div class="endcard"><h2>${left?'Almost done':'All done, thank you!'}</h2><p>${left?`${left} question${left===1?'':'s'} still without your vote. Your picks save as you go.`:'Your votes and comments are saved. You can come back and change them any time.'}</p>${left?`<button type="button" class="jumpbig" data-jump="1">👉 Jump to the next one you missed<small>${left} left · ${tot-left} of ${tot} done</small></button><div class="misschips"><span>Still to vote:</span>${P.questions.filter(q=>!myPick(q.id)).map(q=>`<button type="button" data-goq="${esc(q.id)}">${QN(q.id)}</button>`).join('')}</div>`:`<button type="button" class="jumpbig done" data-jump="1">⬆ Back to the top</button>`}</div>`;
+
+  for(const [id,v] of Object.entries(keep)){const i=$(id);if(i)i.value=v}
+  if(foc&&foc.startsWith('why-'))$(foc)?.focus({preventScroll:true});
+}
+async function save(next){
+  if(!db||!uid||busy||ro)return;busy=true;
+  const doc={name:myName||'Someone',picks:{...(mine?.picks||{})},picks2:{...(mine?.picks2||{})},notes:{...(mine?.notes||{})},comments:[...(mine?.comments||[])],at:Date.now()};next(doc);
+  const prev=mine;mine=doc;render();
+  try{await db.doc('votes/'+uid).set(doc)}catch(e){mine=prev;ro=true;render();status('That vote did not save. Check your connection, then try again.')}
+  busy=false;
+}
+let pending=null;
+const withName=f=>{if(!myName){pending=f;askName()}else f()};
+function askName(){const p=$('pick');p.innerHTML=NAMES.map(n=>`<button type="button" aria-pressed="${n===myName}" data-n="${n}">${n}</button>`).join('');
+  $('other').value=NAMES.includes(myName)?'':myName;try{$('nameDlg').showModal()}catch(e){}}
+$('pick').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;for(const x of $('pick').children)x.setAttribute('aria-pressed',x===b);$('other').value=''});
+$('ok').addEventListener('click',()=>{const typed=$('other').value.trim();const sel=[...$('pick').children].find(x=>x.getAttribute('aria-pressed')==='true');
+  const n=typed||sel?.dataset.n;if(!n)return;myName=n.slice(0,24);try{localStorage.setItem('dodoku-poll-name',myName)}catch(e){}
+  $('nameDlg').close();if(mine)save(d=>{});render();if(pending){const f=pending;pending=null;f()}});
+$('tabs').addEventListener('click',e=>{if(e.target.closest('#whoBtn'))return askName();const g=e.target.closest('[data-goq]');if(g){const t=$('q-'+g.dataset.goq);if(t){t.scrollIntoView({behavior:'smooth',block:'start'});t.classList.add('pulse');clearTimeout(t._pt);t._pt=setTimeout(()=>t.classList.remove('pulse'),1800)}return}if(e.target.closest('[data-jump]'))jumpNext()});
+function jumpNext(){
+  const left=P.questions.filter(q=>!myPick(q.id)).map(q=>$('q-'+q.id)).filter(Boolean);
+  if(!left.length){scrollTo({top:0,behavior:'smooth'});return}
+  const y=$('tabs').getBoundingClientRect().bottom+20;const t=left.find(el=>el.getBoundingClientRect().top>y+60)||left[0];
+  t.scrollIntoView({behavior:'smooth',block:'start'});t.classList.remove('pulse');void t.offsetWidth;t.classList.add('pulse');clearTimeout(t._pt);t._pt=setTimeout(()=>t.classList.remove('pulse'),1700)}
+function goQ(id){const t=$('q-'+id);if(t){t.scrollIntoView({behavior:'smooth',block:'start'});t.classList.remove('pulse');void t.offsetWidth;t.classList.add('pulse');clearTimeout(t._pt);t._pt=setTimeout(()=>t.classList.remove('pulse'),1800)}}
+function post(q){const i=$('why-'+q.id);const w=i.value.trim().slice(0,400);if(!w)return;const re=replyTo[q.id]?.id||null;
+  withName(()=>{delete replyTo[q.id];i.value='';save(d=>{d.comments.push({id:uid.slice(0,8)+'-'+Date.now().toString(36),qid:q.id,text:w,re,at:Date.now()})})})}
+$('list').addEventListener('click',e=>{if(e.target.closest('.endcard [data-jump]'))return jumpNext();{const g=e.target.closest('.endcard [data-goq]');if(g)return goQ(g.dataset.goq)}
+  if(e.target.closest('[data-gopg]'))return;const box=e.target.closest('[data-q]');if(!box)return;const q=P.questions.find(x=>x.id===box.dataset.q);
+  const v=e.target.closest('[data-v]');if(v){ask={q:q.id,l:v.dataset.v,k:1};render();return}
+  const v2=e.target.closest('[data-v2]');if(v2){ask={q:q.id,l:v2.dataset.v2,k:2};render();return}
+  if(e.target.closest('[data-no]')){ask=null;render();return}
+  if(e.target.closest('[data-yes]')&&ask){const L=ask.l,k=ask.k;ask=null;withName(()=>save(d=>{if(k===2){if(d.picks2[q.id]===L)delete d.picks2[q.id];else d.picks2[q.id]=L;return}if(d.picks[q.id]===L){delete d.picks[q.id]}else{d.picks[q.id]=L;if(d.picks2[q.id]===L)delete d.picks2[q.id]}}));if(myName)return;render();return}
+  const mv=e.target.closest('[data-mv]');if(mv){const ks=ordered(q).filter(o=>!o.orig).map(o=>o.letter),k=mv.closest('.opt').dataset.key,i=ks.indexOf(k),j=i+Number(mv.dataset.mv);if(j<0||j>=ks.length)return;ks.splice(i,1);ks.splice(j,0,k);ORD[q.id]=ks;saveOrd();render();box.querySelector(`.opt[data-key="${k}"]`)?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});return}
+  if(e.target.closest('[data-reset]')){delete ORD[q.id];saveOrd();render();return}
+  if(e.target.closest('[data-hero]')){big={pics:[q.pic],i:0,cap:q.title};showBig();return}
+  const b=e.target.closest('[data-big]');if(b){const o=q.options.find(o=>o.letter===b.dataset.big);big={pics:o.pics,i:0,cap:o.tag+' · '+o.name};showBig();return}
+  const r=e.target.closest('[data-re]');if(r){replyTo[q.id]={id:r.dataset.re,name:r.dataset.ren};render();$('why-'+q.id)?.focus();return}
+  if(e.target.closest('[data-nore]')){delete replyTo[q.id];render();return}
+  const dl=e.target.closest('[data-del]');if(dl){const id=dl.dataset.del;save(d=>{d.comments=d.comments.filter(c=>c.id!==id)});return}
+  if(e.target.closest('[data-post]'))post(q);
+});
+$('list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id?.startsWith('why-')){const q=P.questions.find(x=>'why-'+x.id===e.target.id);if(q)post(q)}});
+$('list').addEventListener('pointerdown',e=>{const g=e.target.closest('[data-grip]');if(!g)return;e.preventDefault();const el=g.closest('.opt'),row=el.parentElement;
+  const b=el.getBoundingClientRect(),gh=el.cloneNode(true);gh.classList.add('ghost');gh.style.width=b.width+'px';gh.style.height=Math.min(b.height,innerHeight*.8)+'px';gh.style.left=b.left+'px';gh.style.top=b.top+'px';document.body.appendChild(gh);
+  const rr=row.getBoundingClientRect(),kids=[...row.children];drag={el,row,gh,dx:e.clientX-b.left,dy:e.clientY-b.top,qid:row.dataset.opts,id:e.pointerId,slots:kids.map(c=>{const q=c.getBoundingClientRect();return q.left-rr.left+row.scrollLeft+q.width/2}),pins:kids.filter(c=>c.classList.contains('orig')).length,cur:kids.indexOf(el)};el.classList.add('drag');row.classList.add('dragging');requestAnimationFrame(()=>gh.classList.add('up'));try{g.setPointerCapture(e.pointerId)}catch(x){}});
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;e.preventDefault();const {el,row,gh}=drag;gh.style.left=(e.clientX-drag.dx)+'px';gh.style.top=(e.clientY-drag.dy)+'px';
+  const r=row.getBoundingClientRect();if(e.clientX<r.left+40)row.scrollLeft-=12;else if(e.clientX>r.right-40)row.scrollLeft+=12;
+  const x=e.clientX-r.left+row.scrollLeft;let best=drag.pins,bd=1e9;for(let i=drag.pins;i<drag.slots.length;i++){const d=Math.abs(drag.slots[i]-x);if(d<bd){bd=d;best=i}}
+  if(best===drag.cur)return;drag.cur=best;const kids=[...row.children].filter(c=>c!==el);const before=new Map(kids.map(c=>[c,c.getBoundingClientRect().left]));
+  row.insertBefore(el,kids[best]||null);
+  for(const c of kids){const d=before.get(c)-c.getBoundingClientRect().left;if(!d)continue;c.style.transition='none';c.style.transform=`translateX(${d}px)`;c.offsetWidth;c.style.transition='transform .2s ease';c.style.transform=''}},{passive:false});
+const endDrag=e=>{if(!drag||e.pointerId!==drag.id)return;const {el,row,qid,gh}=drag;gh.remove();el.classList.remove('drag');for(const c of row.children){c.style.transition='';c.style.transform=''}row.classList.remove('dragging');
+  const ks=[...row.children].filter(c=>!c.classList.contains('orig')).map(c=>c.dataset.key);const q=P.questions.find(x=>x.id===qid);const def=q.options.filter(o=>!o.orig).map(o=>o.letter).join();
+  if(ks.join()===def)delete ORD[qid];else ORD[qid]=ks;saveOrd();drag=null;later=false;render()};
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
+function showBig(){$('bigImg').src=big.pics[big.i];$('bigCap').textContent=big.cap+(big.pics.length>1?` (${big.i+1}/${big.pics.length})`:'');$('bigNext').hidden=big.pics.length<2;if(!$('big').open)try{$('big').showModal()}catch(e){}}
+$('bigNext').addEventListener('click',()=>{big.i=(big.i+1)%big.pics.length;showBig()});
+$('bigClose').addEventListener('click',()=>$('big').close());
+$('big').addEventListener('click',e=>{if(e.target===$('big'))$('big').close()});
+const onScroll=()=>{$('topBtn').hidden=scrollY<600};addEventListener('scroll',onScroll,{passive:true});
+$('topBtn').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+fetch('questions.json').then(r=>r.json()).then(j=>{P=j;$('title').textContent=j.title;$('sub').textContent=j.note;if(/^https:\/\//.test(j.play||'')){$('play').href=j.play;$('play').hidden=false}
+  for(const q of P.questions){q.options.sort((a,b)=>(b.orig?1:0)-(a.orig?1:0));let n=0;q.options.forEach(o=>o.tag=o.orig?'Original':String.fromCharCode(65+n++));q.tagOf=L=>q.options.find(o=>o.letter===L)?.tag||L}
+  P.categories=[...new Set(P.questions.map(q=>q.cat))];if(!P.pages)P.pages=[{name:'Questions',hint:'Vote on each one',cats:P.categories}];if(location.hash==='#quick-picks'&&P.pages.length>1)pg=1;if(location.hash==='#results')pg=P.pages.length;render()}).catch(()=>{$('sub').textContent='The questions did not load. Reload the page.'});
+(async()=>{
+  const t=setTimeout(()=>{if(!db)status('Votes are loading slowly. Give it a moment or reload.')},10000);
+  const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]).catch(()=>[null,null]);
+  if(!d||!u){clearTimeout(t);status('Voting needs a Claude sign-in. Sign in at claude.ai and open the link again. You can still look at every option.');render();return}
+  try{uid=await u.id()}catch(e){}
+  if(!uid){clearTimeout(t);status('Could not tell who you are. Sign in to Claude to vote.');return}
+  db=d;
+  try{const cw=await u.can('data.write');if(cw===false){ro=true}}catch(e){}
+  const roMsg='A vote did not save. Reload the page and try again.';
+  db.collection('votes').onSnapshot(s=>{clearTimeout(t);status(ro?roMsg:'');all=s.docs.map(x=>({id:x.id,...x.data()}));const m=all.find(x=>x.id===uid);if(m&&!busy)mine=m;if(m?.name&&!myName)myName=m.name;render()},
+    ()=>{clearTimeout(t);status('Live results could not load. Reload the page in a moment.')});
+  render();
+})();
+}
+</script>
+</body>
+</html>
