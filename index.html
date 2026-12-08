@@ -296,7 +296,7 @@ body.cool .pvs>button{opacity:.55;cursor:wait}
   function pull(){fetch(EXEC+'?api=votes&t='+Date.now(),{credentials:'omit'}).then(function(r){return r.json()}).then(function(r){HP.then(function(h){var snap={docs:r.map(function(x){return {id:(h&&x.id===h)?uid:x.id,data:function(){return x.data}}})};subs.forEach(function(s){s.ok(snap)})})}).catch(function(e){subs.forEach(function(s){s.err&&s.err(e)})})}
   window.claude={use:async function(n){
     if(n==='user')return {id:async function(){return uid},can:async function(){return true}};
-    return {collection:function(){return {onSnapshot:function(ok,err){subs.push({ok:ok,err:err});pull();if(!timer)timer=setInterval(pull,15000);return function(){}}}},
+    return {collection:function(){return {onSnapshot:function(ok,err){subs.push({ok:ok,err:err});pull();if(!timer)timer=setInterval(pull,5000);return function(){}}}},
       doc:function(p){return {set:function(d){return fetch(EXEC,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({id:p.split('/')[1],doc:d})}).then(function(r){return r.json()}).then(function(j){if(!j.ok)throw new Error(j.error||'save failed');setTimeout(pull,300)})}}}}
   }};
 })();
