@@ -151,8 +151,10 @@
     {
      "letter": "F",
      "name": "Original (today's game)",
-     "desc": "Keep the Shop as it is today: tabs on top, pet families in a grid.",
+     "desc": "The Shop as it is today: it opens on the front windows (today's pets and looks, changing every hour), with Pets, Frames, Themes and Boosts on the counter. Last picture: the Pets tab.",
      "pics": [
+      "img/orig-shop-front.webp",
+      "img/orig-shop-front2.webp",
       "img/orig-shop.webp"
      ],
      "built": true,
