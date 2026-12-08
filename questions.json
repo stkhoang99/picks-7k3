@@ -12,6 +12,7 @@
     "Pet page",
     "Settings",
     "Versus",
+    "Online games",
     "During a match",
     "First start"
    ]
@@ -36,7 +37,8 @@
   "Names": "What a button or page should be called.",
   "Unlocking": "When new things open up for a new player.",
   "Game flow": "Quanh makes the final call on these. Your vote still helps.",
-  "Settings": "Where you turn sound, music, dark mode and other options on and off."
+  "Settings": "Where you turn sound, music, dark mode and other options on and off.",
+  "Online games": "How online games start, wait and play. Anything that changes clocks, items, cups or chests online is Quanh's call."
  },
  "questions": [
   {
@@ -359,6 +361,301 @@
       "img/find-C.webp"
      ],
      "built": false
+    }
+   ]
+  },
+  {
+   "id": "search-wait",
+   "title": "Search for a player while you keep playing",
+   "changes": "Today you wait on one page. In the new ways you start a search and keep playing until a player is found.",
+   "options": [
+    {
+     "letter": "O",
+     "name": "Today's waiting room",
+     "desc": "You wait on one page until the match starts.",
+     "steps": [
+      {
+       "pic": "img/sw-O-1.webp",
+       "title": "Wait in the room",
+       "text": "You tap Play, then sit in the waiting room until enough players join."
+      },
+      {
+       "pic": "img/sw-O-2.webp",
+       "title": "Everyone is here",
+       "text": "A 20 second ring runs, then the match starts. You cannot do anything else meanwhile."
+      }
+     ],
+     "orig": true
+    },
+    {
+     "letter": "A",
+     "name": "Corner bubble",
+     "desc": "Search runs in a small bubble while you play anything. Built, on the play link.",
+     "steps": [
+      {
+       "pic": "img/sw-A-1.webp",
+       "title": "One tap starts it",
+       "text": "Tap A real player. The search starts and you are told you do not have to wait here."
+      },
+      {
+       "pic": "img/sw-A-2.webp",
+       "title": "A bubble follows you",
+       "text": "A small orange bubble shows the search is running, on Home and every other screen."
+      },
+      {
+       "pic": "img/sw-A-3.webp",
+       "title": "Keep playing",
+       "text": "On a board the bubble shrinks to a dot at the edge, so it never covers the board."
+      },
+      {
+       "pic": "img/sw-A-4.webp",
+       "title": "Nobody yet?",
+       "text": "After a minute it offers a race against Biscuit or a Race me link for a friend."
+      },
+      {
+       "pic": "img/sw-A-5.webp",
+       "title": "Player found",
+       "text": "A card slides up. Join within 10 seconds, or Not now. Your board is saved."
+      }
+     ],
+     "built": true
+    },
+    {
+     "letter": "B",
+     "name": "Bar on top",
+     "desc": "Same search, shown as a slim bar with words. Built, on the play link.",
+     "steps": [
+      {
+       "pic": "img/sw-B-1.webp",
+       "title": "One tap starts it",
+       "text": "Tap A real player. The search starts and you are told you do not have to wait here."
+      },
+      {
+       "pic": "img/sw-B-2.webp",
+       "title": "A bar on top",
+       "text": "A slim bar spells it out on every screen: Looking for a player, the time, and Stop."
+      },
+      {
+       "pic": "img/sw-B-3.webp",
+       "title": "Keep playing",
+       "text": "The bar stays on top while you play. It takes a thin strip above the board."
+      },
+      {
+       "pic": "img/sw-B-4.webp",
+       "title": "Player found",
+       "text": "A card slides up. Join within 10 seconds, or Not now. Your board is saved."
+      }
+     ],
+     "built": true
+    },
+    {
+     "letter": "C",
+     "name": "Scout in the pet display",
+     "desc": "A scout pet shows the search inside the pet display. Drawing only.",
+     "steps": [
+      {
+       "pic": "img/sw-C-1.webp",
+       "title": "One tap starts it",
+       "text": "Tap A real player, then Keep playing. Drawing only, not built yet."
+      },
+      {
+       "pic": "img/sw-C-2.webp",
+       "title": "A scout pet looks",
+       "text": "A little scout pet walks in the pet display above the board while it searches."
+      },
+      {
+       "pic": "img/sw-C-3.webp",
+       "title": "The rival walks in",
+       "text": "When a player is found, their pet walks into the pet display with a Join button."
+      }
+     ],
+     "built": false
+    }
+   ],
+   "cat": "Online games",
+   "tall": true
+  },
+  {
+   "id": "first-online-game",
+   "cat": "Online games",
+   "quanh": true,
+   "title": "Your first online game",
+   "changes": "Which game a new player gets the first time they play a real person.",
+   "options": [
+    {
+     "letter": "A",
+     "name": "Race only",
+     "desc": "Race only, no items: you both get the same boards, first to clear 5 wins. Other games under More choices.",
+     "pics": [
+      "img/og-A.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "B",
+     "name": "Race or Relay, one search",
+     "desc": "One search for both. You get the game that fills first, and it says which before you join.",
+     "pics": [
+      "img/og-B.webp"
+     ],
+     "built": false
+    },
+    {
+     "letter": "C",
+     "name": "Bomb Race",
+     "desc": "A plain race with ONE item. You hold one bomb at a time.",
+     "pics": [
+      "img/og-C.webp"
+     ],
+     "built": false
+    }
+   ]
+  },
+  {
+   "id": "teach-bomb",
+   "cat": "Online games",
+   "title": "Teaching the bomb (Showdown)",
+   "changes": "A short lesson the first time a player earns a bomb in Showdown. Tap Play to see it step by step.",
+   "options": [
+    {
+     "letter": "O",
+     "name": "Today's Showdown",
+     "desc": "No lesson: the bomb button just lights up.",
+     "orig": true,
+     "pics": [
+      "img/tb-O.webp"
+     ]
+    },
+    {
+     "letter": "A",
+     "name": "Teach it like this",
+     "desc": "First bomb glows, your pet says what to do, one line says what it did. Tips stop after your first two bombs.",
+     "built": false,
+     "steps": [
+      {
+       "pic": "img/tb-A-1.webp",
+       "title": "Earning a bomb",
+       "text": "The bar counts right answers in a row: 1 more right in a row = a Bomb."
+      },
+      {
+       "pic": "img/tb-A-2.webp",
+       "title": "The bomb glows",
+       "text": "Your pet says: tap Bomb to knock pets off Bolt. The first one waits for you, no rush."
+      },
+      {
+       "pic": "img/tb-A-3.webp",
+       "title": "What it did",
+       "text": "One line says it: Boom! Bolt must put 2 pets back. Tips stop after your first two bombs."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "showdown-first",
+   "cat": "Online games",
+   "quanh": true,
+   "title": "A very simple first Showdown",
+   "changes": "How many items a new player meets in their first Showdown.",
+   "options": [
+    {
+     "letter": "O",
+     "name": "Three items at once",
+     "desc": "Today: Bomb, Freeze and Shield from the first game, first to 3 boards.",
+     "orig": true,
+     "pics": [
+      "img/tb-O.webp"
+     ]
+    },
+    {
+     "letter": "A",
+     "name": "Bomb only, first to 2",
+     "desc": "Only the Bomb. Freeze and Shield come after your first win.",
+     "built": false,
+     "pics": [
+      "img/sf-A.webp"
+     ]
+    },
+    {
+     "letter": "B",
+     "name": "Items arrive game by game",
+     "desc": "Game 1 Bomb only, game 2 Bomb + Freeze, game 3 all three items like today.",
+     "built": false,
+     "pics": [
+      "img/sf-B.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calm-pace",
+   "cat": "Online games",
+   "quanh": true,
+   "title": "A calmer pace",
+   "changes": "Today a race is 5 boards in 5 minutes. Would a calmer way be more fun?",
+   "options": [
+    {
+     "letter": "O",
+     "name": "5 boards in 5 minutes",
+     "desc": "Today: a race with a clock.",
+     "orig": true,
+     "pics": [
+      "img/cp-O.webp"
+     ]
+    },
+    {
+     "letter": "A",
+     "name": "Best of 3, no clock",
+     "desc": "Finish the board before the rival to win the round. A short rest between boards.",
+     "built": false,
+     "pics": [
+      "img/cp-A.webp"
+     ]
+    },
+    {
+     "letter": "B",
+     "name": "Beat my time, no waiting",
+     "desc": "Play another player's board time whenever you like. They are not waiting.",
+     "built": false,
+     "pics": [
+      "img/cp-B.webp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "why-real-player",
+   "cat": "Online games",
+   "quanh": true,
+   "title": "Why play a real player?",
+   "changes": "What makes playing a real person worth it over the computer.",
+   "options": [
+    {
+     "letter": "A",
+     "name": "A rival you know",
+     "desc": "A running score with that player (3 : 2 all time), quick reactions, and Rematch.",
+     "built": false,
+     "pics": [
+      "img/wr-A.webp"
+     ]
+    },
+    {
+     "letter": "B",
+     "name": "Cups and leagues",
+     "desc": "Cups come only from real players; a loss takes a few away. Climb to the next league.",
+     "built": false,
+     "pics": [
+      "img/wr-B.webp"
+     ]
+    },
+    {
+     "letter": "C",
+     "name": "A win streak chest",
+     "desc": "Wins in a row against real players: 3 wins opens a bigger chest. The computer gives practice only.",
+     "built": false,
+     "pics": [
+      "img/wr-C.webp"
+     ]
     }
    ]
   },
