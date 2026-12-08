@@ -92,6 +92,32 @@ dialog::backdrop{background:rgb(20 12 4/.6)}
 .pick button[aria-pressed=true]{background:var(--gold)}
 #other{width:100%;font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 #ok{margin-top:12px;width:100%;border:2.5px solid var(--line);border-radius:14px;background:var(--gold);min-height:48px;font-weight:800;font-size:17px;color:#3b2a1a}
+.playsteps{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:var(--gold,#f2c14e);color:#3a2410;border:3px solid var(--line);border-radius:99px;padding:6px 16px 6px 8px;font:800 16px "Baloo 2",sans-serif;box-shadow:0 4px 0 var(--line);white-space:nowrap}
+.playsteps i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:#fff6e4;font-style:normal;font-size:13px}
+.pic.hassteps .more{display:none}
+#walk{padding:0;width:min(560px,96vw);max-height:96vh;overflow:hidden}
+#walk .wtop{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:3px solid var(--line);background:var(--well)}
+#walk .wtop b{flex:1;font:800 18px "Baloo 2",sans-serif;line-height:1.1}
+#walk .wtop small{display:block;font:700 13px Nunito,sans-serif;opacity:.75}
+#walk .wx{border:2px solid var(--line);border-radius:10px;background:var(--card);min-width:40px;min-height:40px;font-weight:800}
+#walk .wdots{display:flex;gap:6px;justify-content:center;padding:8px 0 0}
+#walk .wdots button{width:12px;height:12px;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--card)}
+#walk .wdots button.on{background:var(--line);width:28px;border-radius:99px}
+#walk .wdots button.seen{background:light-dark(#c9b79c,#6b6157)}
+#walk .wimg{position:relative;height:min(56vh,520px);margin:8px 12px 0;border-radius:12px;background:var(--well);overflow:hidden;touch-action:pan-y}
+#walk .wimg img{width:100%;height:100%;object-fit:contain;display:block;animation:wfade .35s ease}
+@keyframes wfade{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+#walk .wnum{position:absolute;left:10px;top:10px;background:var(--line);color:#fff6e4;border-radius:99px;padding:3px 12px;font:800 14px Nunito,sans-serif}
+#walk .wtxt{padding:10px 16px 4px;min-height:84px}
+#walk .wtxt h3{margin:0 0 4px;font:800 20px "Baloo 2",sans-serif}
+#walk .wtxt p{margin:0;font-weight:700;font-size:16px;line-height:1.35}
+#walk .wbar{height:5px;margin:0 16px;border-radius:99px;background:var(--well);overflow:hidden}
+#walk .wbar i{display:block;height:100%;width:0;background:var(--blue,#3a7bd5)}
+#walk .wbar i.run{transition:width linear}
+#walk .wbtns{display:flex;gap:8px;padding:10px 12px 12px}
+#walk .wbtns button{flex:1;min-height:48px;border:3px solid var(--line);border-radius:14px;background:var(--well);font:800 17px "Baloo 2",sans-serif;box-shadow:0 3px 0 var(--line)}
+#walk .wbtns .wnext{flex:2;background:var(--gold,#f2c14e);color:#3a2410}
+#walk .wbtns button:disabled{opacity:.4}
 #big{padding:8px;max-width:96vw;max-height:94vh;width:auto}#big img{max-width:100%;max-height:82vh;display:block;margin:0 auto;border-radius:10px}
 #big .row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 4px 0;font-weight:800}
 #big button{border:2px solid var(--line);border-radius:10px;background:var(--well);min-height:40px;padding:0 14px;font-weight:800}
@@ -286,6 +312,7 @@ body.cool .pvs>button{opacity:.55;cursor:wait}
 <dialog id="nameDlg"><h2>Who's voting?</h2><p class="sub">Asked once. It shows beside your picks so the team knows who chose what.</p>
 <div class="pick" id="pick"></div><input id="other" placeholder="Or type your name" maxlength="24" autocomplete="name">
 <button id="ok" type="button">Start voting</button></dialog>
+<dialog id="walk" aria-label="Step by step"><div class="wtop"><b><span id="wName"></span><small id="wSub"></small></b><button type="button" class="wx" id="wClose" aria-label="Close">✕</button></div><div class="wdots" id="wDots"></div><div class="wimg" id="wImgBox"><img id="wImg" alt=""><span class="wnum" id="wNum"></span></div><div class="wtxt"><h3 id="wTitle"></h3><p id="wText"></p></div><div class="wbar"><i id="wBar"></i></div><div class="wbtns"><button type="button" id="wBack">◀ Back</button><button type="button" id="wAuto">⏸ Pause</button><button type="button" class="wnext" id="wNext">Next ▶</button></div></dialog>
 <dialog id="big"><img id="bigImg" alt=""><div class="row"><span id="bigCap"></span><span><button id="bigNext" type="button">Next picture</button> <button id="bigClose" type="button">Close</button></span></div></dialog>
 <script>
 (function(){
@@ -340,7 +367,8 @@ function qHtml(q){
     ${ask&&ask.q===q.id&&ask.l===o.letter?`<div class="pv ask ${ask.k===2?'k2':''}"><span>${ask.k===2?(mp2===o.letter?'Remove your 2nd vote for '+esc(o.tag)+'?':'Vote 2nd for '+esc(o.tag)+'?'):(mp===o.letter?'Remove your 1st vote for '+esc(o.tag)+'?':(mp?'Switch your 1st vote to ':'Vote 1st for ')+esc(o.tag)+'?')}</span><span class="yn"><button type="button" data-yes="1">✓ Yes</button><button type="button" data-no="1">✕ No</button></span></div>`
       :canVote()?`<div class="pvs"><button type="button" class="h1 ${mp===o.letter?'on':mp?'dim':''}" data-v="${esc(o.letter)}"><span class="k">${mp===o.letter?'✓ Voted':'Vote'}</span><b>1st</b><small>${mp===o.letter?'undo':mp?'switch':tally[o.letter]+' vote'+(tally[o.letter]===1?'':'s')}${tally[o.letter]&&tally[o.letter]===topN?' 👑':''}</small></button><button type="button" class="h2 ${mp2===o.letter?'on':mp2?'dim':''}" data-v2="${esc(o.letter)}" ${mp===o.letter?'disabled':''}><span class="k">${mp2===o.letter?'✓ Voted':'Vote'}</span><b>2nd</b><small>${mp===o.letter?'your 1st':(mp2===o.letter?'undo':mp2?'switch':t2[o.letter]+' vote'+(t2[o.letter]===1?'':'s'))}</small></button></div>`
       :`<div class="pvs ro"><span class="h1"><b>1st ${tally[o.letter]}</b><small>look only</small></span><span class="h2"><b>2nd ${t2[o.letter]}</b><small>look only</small></span></div>`}
-    ${has?`<button class="pic" type="button" data-big="${esc(o.letter)}" aria-label="Open ${esc(o.name)} full size"><img src="${esc(o.pics[0])}" alt="${esc(o.name)}" loading="lazy">${o.pics.length>1?`<span class="more">+${o.pics.length-1} more</span>`:''}</button>`
+    ${o.steps&&o.steps.length?`<button class="pic hassteps" type="button" data-walk="${esc(o.letter)}" aria-label="Play the steps of ${esc(o.name)}"><img src="${esc(o.steps[0].pic)}" alt="${esc(o.name)}" loading="lazy"><span class="playsteps"><i>▶</i>Play the steps · ${o.steps.length}</span></button>`
+      :has?`<button class="pic" type="button" data-big="${esc(o.letter)}" aria-label="Open ${esc(o.name)} full size"><img src="${esc(o.pics[0])}" alt="${esc(o.name)}" loading="lazy">${o.pics.length>1?`<span class="more">+${o.pics.length-1} more</span>`:''}</button>`
       :''}
     <div class="body"><div class="head"><span class="L ${o.orig?'lo':''}">${esc(o.tag)}</span><span class="name">${esc(o.name)}</span>${o.orig?'<span class="st o">Today\'s game</span>':o.built===true?'<span class="st b">Built</span>':o.built===false?'<span class="st p">Picture only</span>':''}</div>
     <p class="desc">${esc(o.desc||'')}</p>
@@ -431,6 +459,7 @@ $('list').addEventListener('click',e=>{if(e.target.closest('.endcard [data-jump]
   const mv=e.target.closest('[data-mv]');if(mv){const ks=ordered(q).filter(o=>!o.orig).map(o=>o.letter),k=mv.closest('.opt').dataset.key,i=ks.indexOf(k),j=i+Number(mv.dataset.mv);if(j<0||j>=ks.length)return;ks.splice(i,1);ks.splice(j,0,k);ORD[q.id]=ks;saveOrd();render();box.querySelector(`.opt[data-key="${k}"]`)?.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});return}
   if(e.target.closest('[data-reset]')){delete ORD[q.id];saveOrd();render();return}
   if(e.target.closest('[data-hero]')){big={pics:[q.pic],i:0,cap:q.title};showBig();return}
+  const w=e.target.closest('[data-walk]');if(w){const o=q.options.find(o=>o.letter===w.dataset.walk);openWalk(q,o);return}
   const b=e.target.closest('[data-big]');if(b){const o=q.options.find(o=>o.letter===b.dataset.big);big={pics:o.pics,i:0,cap:o.tag+' · '+o.name};showBig();return}
   const r=e.target.closest('[data-re]');if(r){replyTo[q.id]={id:r.dataset.re,name:r.dataset.ren};render();$('why-'+q.id)?.focus();return}
   if(e.target.closest('[data-nore]')){delete replyTo[q.id];render();return}
@@ -452,6 +481,29 @@ const endDrag=e=>{if(!drag||e.pointerId!==drag.id)return;const {el,row,qid,gh}=d
   if(ks.join()===def)delete ORD[qid];else ORD[qid]=ks;saveOrd();drag=null;later=false;render()};
 addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
 function showBig(){$('bigImg').src=big.pics[big.i];$('bigCap').textContent=big.cap+(big.pics.length>1?` (${big.i+1}/${big.pics.length})`:'');$('bigNext').hidden=big.pics.length<2;if(!$('big').open)try{$('big').showModal()}catch(e){}}
+const WALK_MS=4500;let walk={steps:[],i:0,auto:true,t:null,seen:new Set()};
+function openWalk(q,o){walk={steps:o.steps,i:0,auto:true,t:null,seen:new Set(),name:o.tag+' · '+o.name,q:q.title};
+  for(const st of o.steps){const im=new Image();im.src=st.pic}
+  $('wName').textContent=walk.name;$('wSub').textContent=q.title;
+  showWalk();try{$('walk').showModal()}catch(e){}}
+function showWalk(){const n=walk.steps.length,st=walk.steps[walk.i];walk.seen.add(walk.i);
+  $('wImg').src=st.pic;$('wImg').style.animation='none';void $('wImg').offsetWidth;$('wImg').style.animation='';
+  $('wNum').textContent=`Step ${walk.i+1} of ${n}`;$('wTitle').textContent=st.title||'';$('wText').textContent=st.text||'';
+  $('wDots').innerHTML=walk.steps.map((_,k)=>`<button type="button" data-wd="${k}" class="${k===walk.i?'on':walk.seen.has(k)?'seen':''}" aria-label="Step ${k+1}"></button>`).join('');
+  $('wBack').disabled=walk.i===0;const last=walk.i===n-1;$('wNext').textContent=last?'↺ Play again':'Next ▶';
+  $('wAuto').textContent=walk.auto&&!last?'⏸ Pause':'▶ Auto';$('wAuto').disabled=last;
+  clearTimeout(walk.t);const bar=$('wBar');bar.classList.remove('run');bar.style.transitionDuration='0ms';bar.style.width=last?'100%':'0';
+  if(walk.auto&&!last){void bar.offsetWidth;bar.classList.add('run');bar.style.transitionDuration=WALK_MS+'ms';bar.style.width='100%';walk.t=setTimeout(()=>{walk.i++;showWalk()},WALK_MS)}}
+function walkGo(i,stop){if(stop)walk.auto=false;walk.i=Math.max(0,Math.min(walk.steps.length-1,i));showWalk()}
+$('wNext').addEventListener('click',()=>{if(walk.i===walk.steps.length-1){walk.auto=true;walk.seen=new Set();walkGo(0)}else walkGo(walk.i+1,true)});
+$('wBack').addEventListener('click',()=>walkGo(walk.i-1,true));
+$('wAuto').addEventListener('click',()=>{walk.auto=!walk.auto;showWalk()});
+$('wDots').addEventListener('click',e=>{const d=e.target.closest('[data-wd]');if(d)walkGo(+d.dataset.wd,true)});
+$('wClose').addEventListener('click',()=>$('walk').close());
+$('walk').addEventListener('close',()=>clearTimeout(walk.t));
+$('walk').addEventListener('click',e=>{if(e.target===$('walk'))$('walk').close()});
+$('walk').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('wNext').click()}else if(e.key==='ArrowLeft'){e.preventDefault();walkGo(walk.i-1,true)}});
+{let x0=null;const bx=$('wImgBox');bx.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});bx.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40){dx<0?walkGo(walk.i+1,true):walkGo(walk.i-1,true)}});bx.addEventListener('click',()=>walkGo(walk.i+1,true))}
 $('bigNext').addEventListener('click',()=>{big.i=(big.i+1)%big.pics.length;showBig()});
 $('bigClose').addEventListener('click',()=>$('big').close());
 $('big').addEventListener('click',e=>{if(e.target===$('big'))$('big').close()});
